@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// Cada usuario lee y modifica solo lo suyo.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth.uid == uid;
+    }
+    match /{collection}/{id} {
+      allow read, delete: if owned(collection) && request.auth.uid == resource.data.userId;
+      allow create: if owned(collection) && request.auth.uid == request.resource.data.userId;
+      allow update: if owned(collection) && request.auth.uid == resource.data.userId
+        && request.resource.data.userId == resource.data.userId;
+    }
+    function owned(collection) {
+      return request.auth != null && collection in ['areas', 'plants', 'crops'];
+    }
+  }
+}

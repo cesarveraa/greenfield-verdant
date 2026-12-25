@@ -1,0 +1,6 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+openai>=1.60
+pinecone>=6
+pypdf>=5
+sentence-transformers>=3.4

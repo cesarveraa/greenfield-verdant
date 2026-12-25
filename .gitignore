@@ -1,0 +1,19 @@
+# Configuración y claves
+.env
+config.json
+google-services.json
+local.properties
+*.jks
+*.keystore
+key.properties
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+
+# Editores
+.idea/
+.vscode/
+*.iml
+.DS_Store
